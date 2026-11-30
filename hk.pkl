@@ -1,14 +1,18 @@
-amends "package://github.com/jdx/hk/releases/download/v2.0.1/hk@2.0.1#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import ".loqui/hk/gate.pkl"
+import ".loqui/hk/elisp.pkl"
 
 hooks {
-  ["post-checkout"] {
-    env {
-      ["MISE_CONFIG_DIR"] = "{{ root }}"
-    }
-    steps {
-      ["worktreeinclude"] {
-        check = "git worktreeinclude apply --quiet"
+  ...gate.standard(
+    new Mapping<String, Step> {
+      ...elisp.fast
+      ["elisp-compile-tests"] {
+        glob = List("**/*.el", "Eask")
+        check = "eask compile --clean --strict lectio-tests.el"
       }
-    }
-  }
+    },
+    new Mapping<String, Step> { ...elisp.heavy },
+    new Mapping<String, Step> { ...elisp.fixers }
+  )
+  ...gate.postCheckout
 }

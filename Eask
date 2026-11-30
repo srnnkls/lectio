@@ -27,17 +27,8 @@
   '("lectio-tests.el")
   "File spec for ERT suites excluded from the package files.")
 
-(script "test"
-        (let* ((default-directory (file-name-directory load-file-name))
-               (files (eask-expand-file-specs lectio-test-file-spec)))
-          (unless files
-            (error "No test file matches %S under %s"
-                   lectio-test-file-spec default-directory))
-          (mapconcat #'identity
-                     (cons "eask test ert"
-                           (mapcar #'shell-quote-argument files))
-                     " ")))
+(load (expand-file-name ".loqui/elisp/strict.el"
+                        (file-name-directory load-file-name))
+      nil t)
 
-(add-hook 'eask-before-compile-hook
-          (lambda ()
-            (setq byte-compile-error-on-warn t)))
+(script "test" (loqui-eask-command "eask test ert" lectio-test-file-spec))

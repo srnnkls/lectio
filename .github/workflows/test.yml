@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  gate:
     name: ${{ matrix.os }} / Emacs ${{ matrix.emacs-version }}
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.experimental }}
@@ -28,30 +28,14 @@ jobs:
             experimental: true
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: jcs090218/setup-emacs@master
         with:
           version: ${{ matrix.emacs-version }}
 
-      - uses: emacs-eask/setup-eask@master
-        with:
-          version: snapshot
+      - uses: jdx/mise-action@v5
 
-      - name: Compile
-        run: eask compile
+      - run: eask install-deps --dev
 
-      - name: Compile tests
-        run: eask compile lectio-tests.el --clean
-
-      - name: Test
-        run: eask run script test
-
-      - name: Lint
-        run: |
-          eask lint checkdoc --strict
-          eask lint declare --strict
-          eask lint package --strict
-          eask lint indent --strict
-          eask lint regexps --strict
-          eask lint keywords --strict
+      - run: mise run loqui:check
