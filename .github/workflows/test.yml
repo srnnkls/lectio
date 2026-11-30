@@ -36,6 +36,4 @@ jobs:
 
       - uses: jdx/mise-action@v5
 
-      - run: eask install-deps --dev
-
       - run: mise run loqui:check

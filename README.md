@@ -172,7 +172,6 @@ Tests and lint run through [Eask](https://emacs-eask.github.io/), driven by mise
 
 ```sh
 mise install                  # tools, and git hooks through hk
-eask install-deps --dev
 mise run loqui:check          # every check: compile, lint, ERT
 eask run script test          # the ERT suite in lectio-tests.el
 ```
