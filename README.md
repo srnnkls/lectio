@@ -168,16 +168,17 @@ git clone https://github.com/srnnkls/lectio.git
 (require 'lectio)
 ```
 
-Tests and lint run through [Eask](https://emacs-eask.github.io/):
+Tests and lint run through [Eask](https://emacs-eask.github.io/), driven by mise and hk:
 
 ```sh
-eask compile                  # byte-compile; warnings are errors
-eask run script test          # ERT suite in lectio-tests.el
-eask lint checkdoc --strict
-eask lint package --strict
+mise install                  # tools, and git hooks through hk
+mise run loqui:check          # every check: compile, lint, ERT
+eask run script test          # the ERT suite in lectio-tests.el
 ```
 
-CI also runs `eask lint declare`, `indent`, `regexps` and `keywords`, each with `--strict`.
+`hk.pkl` holds the checks, on top of the [loqui](https://github.com/srnnkls/loqui) Emacs Lisp
+blueprint. A commit runs the fast ones, a push runs all of them, and CI runs `mise run loqui:check`
+on Linux and macOS with Emacs 29.1, 30.1 and 31.1, and on Windows with 29.1 and 30.1.
 
 Where the code lives:
 
