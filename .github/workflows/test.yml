@@ -34,6 +34,14 @@ jobs:
         with:
           version: ${{ matrix.emacs-version }}
 
+      # phora, which only loqui:verify needs, publishes no Windows build, and
+      # mise's lockfile pass fails on a Windows path (os error 123).
+      - if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          echo MISE_DISABLE_TOOLS=github:srnnkls/phora >> "$GITHUB_ENV"
+          echo MISE_LOCKFILE=false >> "$GITHUB_ENV"
+
       - uses: jdx/mise-action@v5
 
       - run: mise run loqui:check
